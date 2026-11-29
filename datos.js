@@ -31,12 +31,12 @@ const COMPETICIONES = [
     /* Clasificación oficial FFIB. nos:true marca al Montesión. */
     tabla: [
       {eq:"Entreculturas Montesión A", nos:true, j:8, g:8, e:0, p:0, gf:140, gc:3,  pts:24},
-      {eq:"C.F.S Joves d'Inca A",                j:5, g:3, e:0, p:2, gf:26,  gc:31, pts:9},
-      {eq:"Sant Joan C.E.",                      j:6, g:3, e:0, p:3, gf:31,  gc:36, pts:9},
-      {eq:"C.E. Sagrat Cor F.S. B",              j:6, g:1, e:0, p:5, gf:13,  gc:72, pts:3},
-      {eq:"Manacor Fisiomedia FS C",             j:5, g:0, e:0, p:5, gf:7,   gc:75, pts:0}
+      {eq:"C.F.S Joves d'Inca A",                j:8, g:4, e:0, p:4, gf:37,  gc:39, pts:12},
+      {eq:"Sant Joan C.E.",                      j:8, g:4, e:0, p:4, gf:37,  gc:44, pts:12},
+      {eq:"C.E. Sagrat Cor F.S. B",              j:8, g:2, e:0, p:6, gf:21,  gc:80, pts:6},
+      {eq:"Manacor Fisiomedia FS C",             j:8, g:2, e:0, p:6, gf:19,  gc:88, pts:6}
     ],
-    tablaNota: "Clasificación FFIB tras la jornada 6, con nuestros partidos de la 7, la 8 (adelantado) y la 9 (adelantada al 17 nov) ya sumados. Falta el Sagrat Cor B – Joves d'Inca A de la jornada 7. Con la 10 de descanso, hemos terminado la fase.",
+    tablaNota: "Clasificación final oficial de la FFIB. El Joves d'Inca A queda segundo por delante del Sant Joan por el golaveraje particular (5-2 y 2-3).",
     /* Calendario oficial FFIB. casa:true = jugamos en casa. descansa:true = jornada libre.
        Cuando se juegue, el partido se añade abajo con jornada:N y el calendario muestra el resultado. */
     /* otros = el resto de partidos de la jornada (gl/gv = goles; null si no se ha jugado)
@@ -62,21 +62,21 @@ const COMPETICIONES = [
        otros:[{l:"Sant Joan", v:"Sagrat Cor B", gl:11, gv:1}]},
       {j:7,  fecha:"7 nov",  rival:"Sant Joan",            casa:true, hora:"10:00", campo:"Pab. San Pedro Claver",
        descansaEq:"Manacor Fisiomedia C",
-       otros:[{l:"Sagrat Cor B", v:"Joves d'Inca A", gl:null, gv:null}]},
+       otros:[{l:"Sagrat Cor B", v:"Joves d'Inca A", gl:4, gv:3}]},
       {j:8,  fecha:"31 oct", rival:"Joves d'Inca A",       casa:false, nota:"Adelantado del 14 nov",
        descansaEq:"Sagrat Cor B",
-       otros:[{l:"Sant Joan", v:"Manacor Fisiomedia C", gl:null, gv:null}]},
+       otros:[{l:"Sant Joan", v:"Manacor Fisiomedia C", gl:3, gv:6}]},
       {j:9,  fecha:"17 nov", rival:"Sagrat Cor B",         casa:true, campo:"Pab. San Pedro Claver", nota:"Adelantado del 21 nov",
        descansaEq:"Sant Joan",
-       otros:[{l:"Manacor Fisiomedia C", v:"Joves d'Inca A", gl:null, gv:null}]},
+       otros:[{l:"Manacor Fisiomedia C", v:"Joves d'Inca A", gl:1, gv:6}]},
       {j:10, fecha:"28 nov", descansa:true,
-       otros:[{l:"Joves d'Inca A", v:"Sant Joan", gl:null, gv:null},
-              {l:"Sagrat Cor B", v:"Manacor Fisiomedia C", gl:null, gv:null}]}
+       otros:[{l:"Joves d'Inca A", v:"Sant Joan", gl:2, gv:3},
+              {l:"Sagrat Cor B", v:"Manacor Fisiomedia C", gl:4, gv:5}]}
     ],
     formato: [
       ["Fechas", "Del 26/09/2026 al 28/11/2026"],
-      ["Formato", "31 equipos repartidos en 6 grupos (uno de 6 y cinco de 5), a doble vuelta."],
-      ["Qué reparte", "División de Honor (10 equipos): los 6 primeros + los 4 mejores segundos. Preferente (10): los 2 segundos restantes + los 6 terceros + los 2 mejores cuartos. 1.ª Regional (11): los 4 cuartos restantes + los 6 quintos + el 6.º del grupo de seis."]
+      ["Formato", "30 equipos repartidos en 6 grupos de 5, a doble vuelta."],
+      ["Qué reparte", "División de Honor (10 equipos): los 6 primeros + los 4 mejores segundos. Preferente (10): los 2 segundos restantes + los 6 terceros + los 2 mejores cuartos. 1.ª Regional: los 4 cuartos restantes + los 6 quintos."]
     ],
     partidos: [
       {
@@ -347,7 +347,8 @@ const COMPETICIONES = [
     nombre: "Liga · 2.ª fase",
     formato: [
       ["Fechas", "Del 12/12/2026 al 22/05/2027 (División de Honor y Preferente). 1.ª Regional hasta el 05/06/2027."],
-      ["Formato", "A doble vuelta, en la división que salga de la fase de clasificación."]
+      ["Formato", "A doble vuelta, en la división que salga de la fase de clasificación."],
+      ["División", "División de Honor, como primeros del Grupo F (pendiente de confirmación oficial de la FFIB)."]
     ],
     partidos: []
   },
@@ -561,30 +562,38 @@ const FOTOS = [
    ========================================================== */
 const TOP_GOLEADORES = {
   titulo: "Top 20 goleadores",
-  ambito: "Fase de clasificación cadete futsal, todos los grupos.",
-  cuantos: 20,
-  nota: "Datos de la FFIB tras la jornada 6 (nosotros, con el partido adelantado de la 8 ya sumado). A partir del empate a goles, el orden es el de la federación.",
+  ambito: "Fase de clasificación cadete futsal, todos los grupos. Final.",
+  cuantos: 27,
+  nota: "Datos finales de la FFIB. Hay ocho jugadores empatados a 11 goles en el puesto 20 y salen todos. A Javier Francia se le suman los goles con el Manacor A (15, Grupo C) y el Manacor B (8, Grupo D).",
   lista: [
-    {n:"Alonso Bestard",      eq:"Entreculturas Montesión A", gr:"Grupo F", g:21, d:10, nos:true},
-    {n:"Sebastián Calvo",     eq:"Entreculturas Montesión A", gr:"Grupo F", g:17, d:8,  nos:true},
-    {n:"Fausto García",       eq:"S.E. Alcúdia Futsal A",     gr:"Grupo D", g:16, d:14},
-    {n:"Joan Pere Martín",    eq:"S.E. Alcúdia Futsal B",     gr:"Grupo C", g:14, d:8},
-    {n:"Adrián Cabra",        eq:"S.E. Alcúdia Futsal A",     gr:"Grupo D", g:13, d:10},
-    {n:"Daniel García",       eq:"S.E. Alcúdia Futsal A",     gr:"Grupo D", g:13, d:15},
-    {n:"Nicolás Forner",      eq:"Entreculturas Montesión A", gr:"Grupo F", g:13, d:1,  nos:true},
-    {n:"Marcos Pérez",        eq:"Entreculturas Montesión A", gr:"Grupo F", g:13, d:3,  nos:true},
-    {n:"Tomeu Isaac Tortella",eq:"S.E. Alcúdia Futsal B",     gr:"Grupo C", g:12, d:5},
-    {n:"Luis Magre",          eq:"Entreculturas Montesión A", gr:"Grupo F", g:12, d:21, nos:true},
-    {n:"Mauri Ríos",          eq:"Son Ferrer Atlètic",        gr:"Grupo D", g:10, d:8},
-    {n:"José María Bauzá de Mirabó", eq:"Entreculturas Montesión A", gr:"Grupo F", g:10, nos:true},
-    {n:"Lucas González",      eq:"Racing Club Andratx A",     gr:"Grupo A", g:9},
-    {n:"Álvaro Giménez",      eq:"Entreculturas Montesión A", gr:"Grupo F", g:9,  d:4,  nos:true},
-    {n:"Javier Francia",      eq:"Manacor Fisiomedia FS B",   gr:"Grupo D", g:9},
-    {n:"Ion Jerónimo",        eq:"C.D. Son Oliva F.S. A",     gr:"Grupo A", g:8,  d:99},
-    {n:"Alan Artigao",        eq:"Son Ferrer Atlètic",        gr:"Grupo D", g:8},
-    {n:"Antonio C. Junior Alves", eq:"F.S. Atlètic Mercadal", gr:"Grupo B", g:8,  d:99},
-    {n:"Aitor Tejero",        eq:"S.E. Alcúdia Futsal A",     gr:"Grupo D", g:8},
-    {n:"Xavier Vallés",       eq:"C.F.S Joves d'Inca A",      gr:"Grupo F", g:8,  d:9}
+    {n:"Alonso Bestard",          eq:"Entreculturas Montesión A", gr:"Grupo F", g:32, d:10, nos:true},
+    {n:"Fausto García",           eq:"S.E. Alcúdia Futsal A",     gr:"Grupo D", g:29, d:14},
+    {n:"Daniel García",           eq:"S.E. Alcúdia Futsal A",     gr:"Grupo D", g:23, d:15},
+    {n:"Javier Francia",          eq:"Manacor Fisiomedia FS A y B", gr:"Grupos C y D", g:23},
+    {n:"Joan Pere Martín",        eq:"S.E. Alcúdia Futsal B",     gr:"Grupo C", g:22, d:8},
+    {n:"Sebastián Calvo",         eq:"Entreculturas Montesión A", gr:"Grupo F", g:19, d:8,  nos:true},
+    {n:"Adrián Cabra",            eq:"S.E. Alcúdia Futsal A",     gr:"Grupo D", g:17, d:10},
+    {n:"Nicolás Forner",          eq:"Entreculturas Montesión A", gr:"Grupo F", g:16, d:1,  nos:true},
+    {n:"Luis Magre",              eq:"Entreculturas Montesión A", gr:"Grupo F", g:15, d:21, nos:true},
+    {n:"Marcos Pérez",            eq:"Entreculturas Montesión A", gr:"Grupo F", g:15, d:3,  nos:true},
+    {n:"Antonio C. Junior Alves", eq:"F.S. Atlètic Mercadal",     gr:"Grupo B", g:15, d:99},
+    {n:"Tomeu Isaac Tortella",    eq:"S.E. Alcúdia Futsal B",     gr:"Grupo C", g:15, d:5},
+    {n:"José María Bauzá de Mirabó", eq:"Entreculturas Montesión A", gr:"Grupo F", g:13, nos:true},
+    {n:"Santiago Verger",         eq:"C.D. Viva Sports",          gr:"Grupo D", g:13},
+    {n:"Aitor Tejero",            eq:"S.E. Alcúdia Futsal A",     gr:"Grupo D", g:13},
+    {n:"Lucas González",          eq:"Racing Club Andratx A",     gr:"Grupo A", g:12},
+    {n:"Bartomeu Amengual",       eq:"S.E. Alcúdia Futsal B",     gr:"Grupo C", g:12},
+    {n:"Mauri Ríos",              eq:"Son Ferrer Atlètic",        gr:"Grupo D", g:12, d:8},
+    {n:"Carlos González",         eq:"Entreculturas Montesión B", gr:"Grupo E", g:12},
+    {n:"Álvaro Giménez",          eq:"Entreculturas Montesión A", gr:"Grupo F", g:11, d:4,  nos:true},
+    {n:"Xavier Vallés",           eq:"C.F.S Joves d'Inca A",      gr:"Grupo F", g:11, d:9},
+    {n:"Ion Jerónimo",            eq:"C.D. Son Oliva F.S. A",     gr:"Grupo A", g:11, d:99},
+    {n:"Aarón Pérez",             eq:"C.D. Son Oliva F.S. A",     gr:"Grupo A", g:11},
+    {n:"José Cabello",            eq:"C.S.E. Juan de Ávila A",    gr:"Grupo C", g:11},
+    {n:"David Amaya",             eq:"C.S.E. Juan de Ávila A",    gr:"Grupo C", g:11},
+    {n:"Gerard Monserrat",        eq:"C.D. Viva Sports",          gr:"Grupo D", g:11},
+    {n:"Álvaro Cuello",           eq:"Bar Gost-Sagrat Cor B",     gr:"Grupo E", g:11},
+    {n:"Raúl Pérez",              eq:"Bar Gost-Sagrat Cor B",     gr:"Grupo E", g:11}
   ]
 };
 
@@ -594,29 +603,48 @@ const TOP_GOLEADORES = {
    ========================================================== */
 const PANORAMA = {
   en: "clasificacion",
-  titulo: "Cómo va el resto de la fase",
+  titulo: "Cómo queda la fase y a qué división va cada uno",
   mejoresSegundos: 4,
-  notaTabla: "A División de Honor van los seis primeros y los cuatro mejores segundos. Los seis segundos empatan ahora a nueve puntos, así que el orden es una estimación por diferencia de goles; algunos llevan un partido menos, y la federación aplicará su propio criterio.",
-  /* Dos primeros de cada grupo, tras la jornada 6 (FFIB) */
+  leyendaFuera: "A Preferente",
+  notaTabla: "Clasificación final de la FFIB. Los cuatro mejores segundos se deciden por puntos (todos han jugado ocho partidos) y el corte está claro: 21, 21, 19 y 18 frente a 15 y 12, así que no hace falta desempate.",
   equipos: [
-    {g:"A", pos:1, eq:"Racing Club Andratx A",     pj:5, gf:39, gc:4,  pts:15},
-    {g:"A", pos:2, eq:"Bar Gost-Sagrat Cor A",     pj:5, gf:35, gc:9,  pts:9},
-    {g:"B", pos:1, eq:"Colegio Montesión A",       pj:5, gf:24, gc:8,  pts:15},
-    {g:"B", pos:2, eq:"C.E. Sagrat Cor F.S. A",    pj:5, gf:17, gc:13, pts:9},
-    {g:"C", pos:1, eq:"S.E. Alcúdia Futsal B",     pj:5, gf:49, gc:10, pts:15},
-    {g:"C", pos:2, eq:"Manacor Fisiomedia FS A",   pj:4, gf:24, gc:5,  pts:9},
-    {g:"D", pos:1, eq:"S.E. Alcúdia Futsal A",     pj:5, gf:70, gc:8,  pts:15},
-    {g:"D", pos:2, eq:"Son Ferrer Atlètic",        pj:5, gf:46, gc:16, pts:9},
-    {g:"E", pos:1, eq:"Bar Gost-Sagrat Cor B",     pj:5, gf:26, gc:3,  pts:15},
-    {g:"E", pos:2, eq:"Entreculturas Montesión B", pj:4, gf:18, gc:12, pts:9, nos:true},
-    {g:"F", pos:1, eq:"Entreculturas Montesión A", pj:8, gf:140,gc:3,  pts:24, nos:true},
-    {g:"F", pos:2, eq:"C.F.S Joves d'Inca A",      pj:5, gf:26, gc:31, pts:9}
+    {g:"A", pos:1, eq:"Racing Club Andratx A",     pj:8, gf:53, gc:9,   pts:21},
+    {g:"A", pos:2, eq:"C.D. Son Oliva F.S. A",     pj:8, gf:64, gc:11,  pts:21},
+    {g:"B", pos:1, eq:"Colegio Montesión A",       pj:8, gf:40, gc:13,  pts:24},
+    {g:"B", pos:2, eq:"C.E. Sagrat Cor F.S. A",    pj:8, gf:28, gc:18,  pts:15},
+    {g:"C", pos:1, eq:"Manacor Fisiomedia FS A",   pj:8, gf:55, gc:8,   pts:21},
+    {g:"C", pos:2, eq:"S.E. Alcúdia Futsal B",     pj:8, gf:75, gc:13,  pts:21},
+    {g:"D", pos:1, eq:"S.E. Alcúdia Futsal A",     pj:8, gf:110,gc:16,  pts:22},
+    {g:"D", pos:2, eq:"C.D. Viva Sports",          pj:8, gf:76, gc:19,  pts:19},
+    {g:"E", pos:1, eq:"Bar Gost-Sagrat Cor B",     pj:8, gf:49, gc:5,   pts:24},
+    {g:"E", pos:2, eq:"Entreculturas Montesión B", pj:8, gf:44, gc:19,  pts:18, nos:true},
+    {g:"F", pos:1, eq:"Entreculturas Montesión A", pj:8, gf:140,gc:3,   pts:24, nos:true},
+    {g:"F", pos:2, eq:"C.F.S Joves d'Inca A",      pj:8, gf:37, gc:39,  pts:12}
   ],
+  /* Reparto a priori según el reglamento de la fase. Pendiente de la publicación oficial de la FFIB. */
+  reparto: [
+    {div:"División de Honor", n:10, eq:[
+      "Racing Club Andratx A (1.º A)", "Colegio Montesión A (1.º B)", "Manacor Fisiomedia FS A (1.º C)",
+      "S.E. Alcúdia Futsal A (1.º D)", "Bar Gost-Sagrat Cor B (1.º E)", "<b>Entreculturas Montesión A (1.º F)</b>",
+      "S.E. Alcúdia Futsal B (2.º C, 21 pts)", "C.D. Son Oliva F.S. A (2.º A, 21 pts)",
+      "C.D. Viva Sports (2.º D, 19 pts)", "<b>Entreculturas Montesión B (2.º E, 18 pts)</b>"]},
+    {div:"Preferente", n:10, eq:[
+      "C.E. Sagrat Cor F.S. A (2.º B, 15 pts)", "C.F.S Joves d'Inca A (2.º F, 12 pts)",
+      "Bar Gost-Sagrat Cor A (3.º A)", "F.S. Atlètic Mercadal (3.º B)", "C.S.E. Juan de Ávila A (3.º C)",
+      "Son Ferrer Atlètic (3.º D)", "C.D. Son Oliva F.S. B (3.º E)", "Sant Joan C.E. (3.º F)",
+      "Viva Sports Masunga (4.º B, 9 pts, +3)", "ACC Pedro Poveda (4.º E, 9 pts, -15)"]},
+    {div:"1.ª Regional", n:10, eq:[
+      "Racing Club Andratx B (4.º C, 7 pts)", "C.E. Sagrat Cor F.S. B (4.º F, 6 pts)",
+      "Manacor Fisiomedia FS B (4.º D, 4 pts)", "E.T.B. Calvià (4.º A, 3 pts)",
+      "Colegio Montesión B (5.º A)", "S.E. Alcúdia Futsal C (5.º B)", "C.E. Ciutat d'Inca Futsal (5.º C)",
+      "C.F.S Joves d'Inca B (5.º D)", "Inter Campos F.S. (5.º E)", "Manacor Fisiomedia FS C (5.º F)"]}
+  ],
+  repartoNota: "A priori, según el reglamento: los seis primeros y los cuatro mejores segundos, a División de Honor; los otros dos segundos, los seis terceros y los dos mejores cuartos, a Preferente; el resto, a 1.ª Regional. Falta que la FFIB lo publique oficialmente.",
   texto: [
-    "Pasada la jornada 6, los seis líderes siguen con pleno de victorias: <b>Racing Andratx A</b>, <b>Colegio Montesión A</b>, <b>Alcúdia B</b>, <b>Alcúdia A</b>, <b>Bar Gost-Sagrat Cor B</b> y nosotros. Cinco de ellos llevan quince puntos; nosotros ya hemos terminado con veinticuatro, ocho de ocho, tras el 15-0 al Sagrat Cor B en la jornada 9 adelantada.",
-    "Nuestros números siguen siendo los mejores de la fase: 140 goles a favor y 3 en contra en ocho partidos. El <b>Alcúdia A</b> es el que más se acerca (70-8 en cinco) y sigue siendo el rival de referencia para la segunda fase. Además, entre sus dos equipos, el Alcúdia mete a seis jugadores en el top 20, con Fausto García tercero (16).",
-    "Lo más curioso está entre los segundos: los seis empatan a nueve puntos. Por diferencia de goles entrarían el <b>Son Ferrer</b> (+30), el <b>Bar Gost-Sagrat Cor A</b> (+26), el <b>Manacor A</b> (+19) y el <b>Montesión B</b> (+6). Se quedarían fuera el Sagrat Cor A (+4) y, en nuestro grupo, el <b>Joves d'Inca A</b> (-5), que pasó a segundo tras la derrota del Sant Joan contra nosotros (15-1). Con tres partidos por delante, esto se va a mover mucho. En tres grupos, además, el tercero también tiene nueve puntos: el Son Oliva A en el A, el Mercadal en el B y el Sant Joan en el nuestro.",
-    "Para el club, buenas noticias en dos grupos: el <b>Colegio Montesión A</b> es líder del B con cinco de cinco, y el <b>Montesión B</b> es segundo del E con un partido menos que el resto, a tiro de los mejores segundos."
+    "Fase cerrada: <b>ocho de ocho, 140 goles a favor y 3 en contra</b>, los mejores números de los treinta equipos. Con pleno también terminan el <b>Colegio Montesión A</b> y el <b>Bar Gost-Sagrat Cor B</b>; el <b>Alcúdia A</b> se dejó un empate por el camino y acaba con 22.",
+    "Entre los segundos no ha habido sorpresas. El <b>Alcúdia B</b> y el <b>Son Oliva A</b> empatan a 21 puntos con los primeros de sus grupos y quedan por detrás por los criterios de desempate de la FFIB, aunque tienen mejor diferencia de goles. El <b>Viva Sports</b> (19) y el <b>Montesión B</b> (18) completan los cuatro mejores. Se quedan fuera el Sagrat Cor A (15) y el Joves d'Inca A (12), que quedó segundo de nuestro grupo por delante del Sant Joan gracias al golaveraje particular.",
+    "Para el club, un buen cierre: <b>tres equipos de Montesión en División de Honor</b> (nosotros, el Colegio Montesión A y el Montesión B). El Colegio Montesión B jugará en 1.ª Regional.",
+    "Arriba en el top 20 manda <b>Alonso con 32 goles</b>, por delante de Fausto García (29) y Daniel García (23), los dos del Alcúdia A, que vuelve a ser el rival a vigilar en la segunda fase. Metemos a siete jugadores en el top 20."
   ]
 };
 

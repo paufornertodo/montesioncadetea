@@ -171,6 +171,7 @@ select{
 .clasif tr.nos td{color:#fff}
 .clasif tr.nos .cl-eq{font-weight:600}
 .clasif tr.nos .cl-pos,.clasif tr.nos .cl-pts{color:var(--oro)}
+.reparto{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:18px 0 6px}.rep-div{border:1px solid rgba(239,241,245,.12);border-radius:10px;padding:12px 14px}.rep-div h4{margin:0 0 8px;font-size:.95rem;color:var(--oro)}.rep-div h4 small{color:rgba(239,241,245,.5);font-weight:400;font-size:.75rem;margin-left:6px}.rep-div ol{margin:0;padding-left:20px;font-size:.84rem;line-height:1.55;color:rgba(239,241,245,.85)}.rep-div b{color:#fff}
 .clasif-nota{margin:10px 0 0;font-size:.78rem;color:rgba(239,241,245,.5)}
 .comollegar{display:inline-block;margin-top:7px;font-size:.78rem;color:var(--oro);text-decoration:none;border-bottom:1px solid rgba(246,186,28,.45);padding-bottom:1px}
 .comollegar:hover{color:#fff;border-bottom-color:#fff}
@@ -660,10 +661,15 @@ function panoramaHTML(c){
         <p class="leyenda">
           <span class="lg lg1">Primeros de grupo</span>
           <span class="lg lg2">Mejores segundos</span>
-          <span class="lg lg0">De momento fuera</span>
+          <span class="lg lg0">${p.leyendaFuera || "De momento fuera"}</span>
         </p>
         ${p.notaTabla?`<p class="clasif-nota">${p.notaTabla}</p>`:""}
       </div>
+      ${(p.reparto||[]).length ? `<div class="reparto">${p.reparto.map(r=>`<div class="rep-div">
+          <h4>${r.div}${r.n?` <small>${r.eq.length} equipos</small>`:""}</h4>
+          <ol>${r.eq.map(e=>`<li>${e}</li>`).join("")}</ol>
+        </div>`).join("")}</div>
+        ${p.repartoNota?`<p class="clasif-nota">${p.repartoNota}</p>`:""}` : ""}
       <div class="sumario-texto pan-texto">${(p.texto||[]).map(t=>`<p>${t}</p>`).join("")}</div>
     </div>
   </details>`;
