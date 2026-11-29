@@ -265,7 +265,7 @@ const COMPETICIONES = [
         descanso: "6-1",
         nota: "Susto de salida: el Sant Joan se adelantó 0-1 y fue el primer partido oficial en que nos tocó remontar. Respuesta inmediata y quince goles seguidos. Lluc repartió cuatro asistencias, José María firmó tres goles y Jaime, Alonso, Marcos y Sebas, dos cada uno.",
         goles: [
-          {tipo:"rival", m:"0-1"},
+          {tipo:"rival", m:"0-1", encaja:"Nico"},
           {m:"1-1",  n:"Jaime",  a:"Alonso"},
           {m:"2-1",  n:"Alonso", a:"Álvaro"},
           {m:"3-1",  n:"Álvaro", a:"Lluc"},
@@ -283,7 +283,7 @@ const COMPETICIONES = [
           {m:"15-1", n:"Jose",   a:"Lluc"}
         ],
         goleadores: [],
-        porteros: []
+        porteros: [ {n:"Nico", ge:1} ]
       },
       {
         jornada: 8,
