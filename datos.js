@@ -283,7 +283,7 @@ const COMPETICIONES = [
           {m:"15-1", n:"Jose",   a:"Lluc"}
         ],
         goleadores: [],
-        porteros: [ {n:"Nico", ge:1} ]
+        porteros: [ {n:"Nico", ge:1}, {n:"Guille", ge:0} ]
       },
       {
         jornada: 8,
