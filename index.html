@@ -287,6 +287,24 @@ summary.cal-fila:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
 .crono i{font-style:normal;color:rgba(239,241,245,.6);font-size:.85rem}
 .crono small{display:block;font-size:.78rem;color:rgba(239,241,245,.55)}
 
+
+/* ---------- Ficha del rival: tramos de 15' y último partido ---------- */
+.tramos{display:grid;grid-template-columns:62px repeat(4,1fr);gap:8px 8px;align-items:end;font-variant-numeric:tabular-nums}
+.tramos .tr-h{font-size:.7rem;color:rgba(239,241,245,.55);text-align:center;letter-spacing:.03em}
+.tramos .tr-l{font-size:.78rem;font-weight:600;align-self:center}
+.tramos .tr-c{display:flex;flex-direction:column;gap:4px;text-align:center}
+.tramos .tr-c b{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.15rem;line-height:1}
+.tramos .tr-c small{font-size:.66rem;color:rgba(239,241,245,.5)}
+.tramos .barra{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.tramos .barra i{display:block;height:100%;border-radius:3px}
+.tramos .fav b{color:var(--oro)} .tramos .fav .barra i{background:var(--oro)}
+.tramos .con b{color:#FF9C93} .tramos .con .barra i{background:#FF9C93}
+.tr-nota{margin:10px 0 0;font-size:.74rem;color:rgba(239,241,245,.5);line-height:1.4}
+.pr-ult{margin:0;font-size:1rem;font-weight:600}
+.pr-ult-det{margin:2px 0 8px;font-size:.78rem;color:rgba(239,241,245,.55)}
+.pr-sub ul.pr-lista{display:block}
+.pr-sub ul.pr-lista li{padding:3px 0}
+
 /* ---------- Galería ---------- */
 .galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
 @media(min-width:700px){.galeria{grid-template-columns:repeat(3,1fr)}
@@ -563,23 +581,52 @@ function pintarPorteros(filtro){
     </div>`).join("");
 }
 
+function tramosHTML(t){
+  if(!t) return "";
+  const pct = arr => { const tot = arr.reduce((a,b)=>a+b,0)||1; return arr.map(n=>Math.round(100*n/tot)); };
+  const fila = (cls, nombre, arr) => {
+    const ps = pct(arr), max = Math.max(...ps)||1;
+    return `<span class="tr-l">${nombre}</span>` + arr.map((n,i)=>`<div class="tr-c ${cls}">
+        <b>${ps[i]}%</b>
+        <span class="barra"><i style="width:${Math.round(100*ps[i]/max)}%"></i></span>
+        <small>${n} ${n===1?"gol":"goles"}</small>
+      </div>`).join("");
+  };
+  const tot = a => a.reduce((x,y)=>x+y,0);
+  return `<div class="pr-sub"><h4>Cuándo marcan y cuándo encajan</h4>
+    <div class="tramos">
+      <span></span>${t.etiquetas.map(e=>`<span class="tr-h">${e}</span>`).join("")}
+      ${fila("fav", `Mete<br><small style="font-weight:400;color:rgba(239,241,245,.5)">${tot(t.favor)} goles</small>`, t.favor)}
+      ${fila("con", `Recibe<br><small style="font-weight:400;color:rgba(239,241,245,.5)">${tot(t.contra)} goles</small>`, t.contra)}
+    </div>
+    ${t.nota?`<p class="tr-nota">${t.nota}</p>`:""}
+  </div>`;
+}
+
 function proximoHTML(p){
   const c = p.clasificacion || {};
   const hayTabla = c.puesto!=null || c.pj!=null || c.pts!=null;
   const tabla = hayTabla ? `<div class="pr-datos">
-      ${c.puesto!=null?`<div><b>${c.puesto}º</b><small>en la tabla</small></div>`:""}
+      ${c.puesto!=null?`<div><b>${c.puesto}º</b><small>${c.etiqueta||"en la tabla"}</small></div>`:""}
       ${c.pj!=null?`<div><b>${c.pj}</b><small>partidos</small></div>`:""}
       ${c.pts!=null?`<div><b>${c.pts}</b><small>puntos</small></div>`:""}
       ${c.gf!=null?`<div><b>${c.gf}</b><small>goles a favor</small></div>`:""}
       ${c.gc!=null?`<div><b>${c.gc}</b><small>goles en contra</small></div>`:""}
+      ${p.balance?`<div class="ancho"><small>${p.balance}</small></div>`:""}
     </div>` : "";
   const log = (p.convocatoria || p.hora || p.campo) ? `<div class="pr-datos">
       ${p.convocatoria?`<div><b>${p.convocatoria}</b><small>convocatoria</small></div>`:""}
       ${p.hora?`<div><b>${p.hora}</b><small>inicio</small></div>`:""}
       ${p.campo?`<div class="ancho"><b>${p.campo}</b><small>pista</small>${p.mapa?`<a class="comollegar" href="${p.mapa}" target="_blank" rel="noopener">Cómo llegar</a>`:""}</div>`:""}
     </div>` : "";
-  const ult = (p.ultimos||[]).length ? `<div class="pr-sub"><h4>Últimos resultados</h4>
-      <ul>${p.ultimos.map(x=>`<li>${x}</li>`).join("")}</ul></div>` : "";
+  const u = p.ultimo;
+  const ultimo = u ? `<div class="pr-sub"><h4>Su último partido</h4>
+      <p class="pr-ult">${u.texto}</p>
+      ${u.detalle?`<p class="pr-ult-det">${u.detalle}</p>`:""}
+      ${(u.goles||[]).length?`<ul>${u.goles.map(x=>`<li>${x.n}${x.d?` <span class="dorsal">(${x.d})</span>`:""} <b>${x.g}</b>${x.min?` <small class="dorsal">${x.min}</small>`:""}</li>`).join("")}</ul>`:""}
+    </div>` : "";
+  const ult = (p.ultimos||[]).length ? `<div class="pr-sub"><h4>${p.ultimo?"Todos sus resultados":"Últimos resultados"}</h4>
+      <ul class="${p.ultimo?"pr-lista":""}">${p.ultimos.map(x=>`<li>${x}</li>`).join("")}</ul></div>` : "";
   const gol = (p.goleadores||[]).length ? `<div class="pr-sub"><h4>Sus goleadores</h4>
       <ul>${p.goleadores.map(x=>`<li>${x.n}${x.d?` <span class="dorsal">(${x.d})</span>`:""} <b>${x.g}</b></li>`).join("")}</ul></div>` : "";
   const nota = p.nota ? `<p class="pr-nota">${p.nota}</p>` : "";
@@ -587,7 +634,7 @@ function proximoHTML(p){
     <p class="etiqueta">PRÓXIMO PARTIDO</p>
     <h3>${p.rival || "Rival por confirmar"}</h3>
     ${[p.jornada, p.fecha].filter(Boolean).length?`<p class="cuando">${[p.jornada,p.fecha].filter(Boolean).join(" · ")}</p>`:""}
-    ${log}${tabla}${ult}${gol}${nota}
+    ${log}${tabla}${nota}${ultimo}${tramosHTML(p.tramos)}${gol}${ult}
   </div>`;
 }
 

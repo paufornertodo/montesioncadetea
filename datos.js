@@ -25,6 +25,71 @@ const nombre = n => NOMBRES[n] || n;
 
 const COMPETICIONES = [
   {
+    id: "liga",
+    nombre: "Liga · División de Honor",
+    grupo: "División de Honor",
+    /* Clasificación oficial FFIB. nos:true marca al Montesión. Orden de la FFIB mientras no haya puntos. */
+    tabla: [
+      {eq:"Manacor Fisiomedia FS A",   j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
+      {eq:"Bar Gost-Sagrat Cor A",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
+      {eq:"Bar Gost-Sagrat Cor B",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
+      {eq:"C.D. Son Oliva F.S. A",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
+      {eq:"C.D. Viva Sports",          j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
+      {eq:"Colegio Montesión A",       j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
+      {eq:"Entreculturas Montesión A", nos:true, j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
+      {eq:"Racing Club Andratx A",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
+      {eq:"S.E. Alcúdia Futsal A",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
+      {eq:"S.E. Alcúdia Futsal B",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0}
+    ],
+    tablaNota: "Diez equipos y todos a cero: la liga arranca el sábado 12 de diciembre.",
+    /* Calendario oficial FFIB. otros = resto de partidos de la jornada (gl/gv = goles; null si no se ha jugado). */
+    calendario: [
+      {j:1, fecha:"12 dic", rival:"Viva Sports", casa:true, hora:"17:30", campo:"Pab. San Pedro Claver",
+       otros:[{l:"Alcúdia A", v:"Son Oliva A", gl:null, gv:null}, {l:"Bar Gost-Sagrat Cor B", v:"Manacor A", gl:null, gv:null}, {l:"Racing Andratx A", v:"Bar Gost-Sagrat Cor A", gl:null, gv:null}, {l:"Colegio Montesión A", v:"Alcúdia B", gl:null, gv:null}]},
+      {j:2, fecha:"19 dic", rival:"Son Oliva A", casa:false,
+       otros:[{l:"Manacor A", v:"Alcúdia A", gl:null, gv:null}, {l:"Bar Gost-Sagrat Cor A", v:"Bar Gost-Sagrat Cor B", gl:null, gv:null}, {l:"Alcúdia B", v:"Racing Andratx A", gl:null, gv:null}, {l:"Viva Sports", v:"Colegio Montesión A", gl:null, gv:null}]},
+      {j:3, fecha:"9 ene", rival:"Colegio Montesión A", casa:true,
+       otros:[{l:"Son Oliva A", v:"Manacor A", gl:null, gv:null}, {l:"Alcúdia A", v:"Bar Gost-Sagrat Cor A", gl:null, gv:null}, {l:"Bar Gost-Sagrat Cor B", v:"Alcúdia B", gl:null, gv:null}, {l:"Racing Andratx A", v:"Viva Sports", gl:null, gv:null}]},
+      {j:4, fecha:"23 ene", rival:"Manacor A", casa:false,
+       otros:[{l:"Bar Gost-Sagrat Cor A", v:"Son Oliva A", gl:null, gv:null}, {l:"Alcúdia B", v:"Alcúdia A", gl:null, gv:null}, {l:"Viva Sports", v:"Bar Gost-Sagrat Cor B", gl:null, gv:null}, {l:"Colegio Montesión A", v:"Racing Andratx A", gl:null, gv:null}]},
+      {j:5, fecha:"30 ene", rival:"Racing Andratx A", casa:true,
+       otros:[{l:"Manacor A", v:"Bar Gost-Sagrat Cor A", gl:null, gv:null}, {l:"Son Oliva A", v:"Alcúdia B", gl:null, gv:null}, {l:"Alcúdia A", v:"Viva Sports", gl:null, gv:null}, {l:"Bar Gost-Sagrat Cor B", v:"Colegio Montesión A", gl:null, gv:null}]},
+      {j:6, fecha:"6 feb", rival:"Bar Gost-Sagrat Cor A", casa:false,
+       otros:[{l:"Alcúdia B", v:"Manacor A", gl:null, gv:null}, {l:"Viva Sports", v:"Son Oliva A", gl:null, gv:null}, {l:"Colegio Montesión A", v:"Alcúdia A", gl:null, gv:null}, {l:"Racing Andratx A", v:"Bar Gost-Sagrat Cor B", gl:null, gv:null}]},
+      {j:7, fecha:"13 feb", rival:"Bar Gost-Sagrat Cor B", casa:true,
+       otros:[{l:"Bar Gost-Sagrat Cor A", v:"Alcúdia B", gl:null, gv:null}, {l:"Manacor A", v:"Viva Sports", gl:null, gv:null}, {l:"Son Oliva A", v:"Colegio Montesión A", gl:null, gv:null}, {l:"Alcúdia A", v:"Racing Andratx A", gl:null, gv:null}]},
+      {j:8, fecha:"20 feb", rival:"Alcúdia B", casa:true,
+       otros:[{l:"Viva Sports", v:"Bar Gost-Sagrat Cor A", gl:null, gv:null}, {l:"Colegio Montesión A", v:"Manacor A", gl:null, gv:null}, {l:"Racing Andratx A", v:"Son Oliva A", gl:null, gv:null}, {l:"Bar Gost-Sagrat Cor B", v:"Alcúdia A", gl:null, gv:null}]},
+      {j:9, fecha:"27 feb", rival:"Alcúdia A", casa:false,
+       otros:[{l:"Alcúdia B", v:"Viva Sports", gl:null, gv:null}, {l:"Bar Gost-Sagrat Cor A", v:"Colegio Montesión A", gl:null, gv:null}, {l:"Manacor A", v:"Racing Andratx A", gl:null, gv:null}, {l:"Son Oliva A", v:"Bar Gost-Sagrat Cor B", gl:null, gv:null}]},
+      {j:10, fecha:"13 mar", rival:"Viva Sports", casa:false,
+       otros:[{l:"Son Oliva A", v:"Alcúdia A", gl:null, gv:null}, {l:"Manacor A", v:"Bar Gost-Sagrat Cor B", gl:null, gv:null}, {l:"Bar Gost-Sagrat Cor A", v:"Racing Andratx A", gl:null, gv:null}, {l:"Alcúdia B", v:"Colegio Montesión A", gl:null, gv:null}]},
+      {j:11, fecha:"20 mar", rival:"Son Oliva A", casa:true,
+       otros:[{l:"Alcúdia A", v:"Manacor A", gl:null, gv:null}, {l:"Bar Gost-Sagrat Cor B", v:"Bar Gost-Sagrat Cor A", gl:null, gv:null}, {l:"Racing Andratx A", v:"Alcúdia B", gl:null, gv:null}, {l:"Colegio Montesión A", v:"Viva Sports", gl:null, gv:null}]},
+      {j:12, fecha:"3 abr", rival:"Colegio Montesión A", casa:false,
+       otros:[{l:"Manacor A", v:"Son Oliva A", gl:null, gv:null}, {l:"Bar Gost-Sagrat Cor A", v:"Alcúdia A", gl:null, gv:null}, {l:"Alcúdia B", v:"Bar Gost-Sagrat Cor B", gl:null, gv:null}, {l:"Viva Sports", v:"Racing Andratx A", gl:null, gv:null}]},
+      {j:13, fecha:"10 abr", rival:"Manacor A", casa:true,
+       otros:[{l:"Son Oliva A", v:"Bar Gost-Sagrat Cor A", gl:null, gv:null}, {l:"Alcúdia A", v:"Alcúdia B", gl:null, gv:null}, {l:"Bar Gost-Sagrat Cor B", v:"Viva Sports", gl:null, gv:null}, {l:"Racing Andratx A", v:"Colegio Montesión A", gl:null, gv:null}]},
+      {j:14, fecha:"17 abr", rival:"Racing Andratx A", casa:false,
+       otros:[{l:"Bar Gost-Sagrat Cor A", v:"Manacor A", gl:null, gv:null}, {l:"Alcúdia B", v:"Son Oliva A", gl:null, gv:null}, {l:"Viva Sports", v:"Alcúdia A", gl:null, gv:null}, {l:"Colegio Montesión A", v:"Bar Gost-Sagrat Cor B", gl:null, gv:null}]},
+      {j:15, fecha:"24 abr", rival:"Bar Gost-Sagrat Cor A", casa:true,
+       otros:[{l:"Manacor A", v:"Alcúdia B", gl:null, gv:null}, {l:"Son Oliva A", v:"Viva Sports", gl:null, gv:null}, {l:"Alcúdia A", v:"Colegio Montesión A", gl:null, gv:null}, {l:"Bar Gost-Sagrat Cor B", v:"Racing Andratx A", gl:null, gv:null}]},
+      {j:16, fecha:"1 may", rival:"Bar Gost-Sagrat Cor B", casa:false,
+       otros:[{l:"Alcúdia B", v:"Bar Gost-Sagrat Cor A", gl:null, gv:null}, {l:"Viva Sports", v:"Manacor A", gl:null, gv:null}, {l:"Colegio Montesión A", v:"Son Oliva A", gl:null, gv:null}, {l:"Racing Andratx A", v:"Alcúdia A", gl:null, gv:null}]},
+      {j:17, fecha:"8 may", rival:"Alcúdia B", casa:false,
+       otros:[{l:"Bar Gost-Sagrat Cor A", v:"Viva Sports", gl:null, gv:null}, {l:"Manacor A", v:"Colegio Montesión A", gl:null, gv:null}, {l:"Son Oliva A", v:"Racing Andratx A", gl:null, gv:null}, {l:"Alcúdia A", v:"Bar Gost-Sagrat Cor B", gl:null, gv:null}]},
+      {j:18, fecha:"22 may", rival:"Alcúdia A", casa:true,
+       otros:[{l:"Viva Sports", v:"Alcúdia B", gl:null, gv:null}, {l:"Colegio Montesión A", v:"Bar Gost-Sagrat Cor A", gl:null, gv:null}, {l:"Racing Andratx A", v:"Manacor A", gl:null, gv:null}, {l:"Bar Gost-Sagrat Cor B", v:"Son Oliva A", gl:null, gv:null}]}
+    ],
+    formato: [
+      ["Fechas", "Del 12/12/2026 al 22/05/2027. 18 jornadas: la primera vuelta acaba el 27 de febrero y la segunda empieza el 13 de marzo."],
+      ["Formato", "Diez equipos, todos contra todos a doble vuelta."],
+      ["División", "División de Honor, como primeros del Grupo F. Confirmado por la FFIB."],
+      ["Qué hay en juego", "Los cuatro primeros al acabar la primera vuelta juegan la Copa de la Liga (6 y 7 de marzo). La División de Honor da acceso a la Copa FFIB y al Campeonato de España de clubes."]
+    ],
+    partidos: []
+  },
+  {
     id: "clasificacion",
     nombre: "Fase de clasificación",
     grupo: "Grupo F",
@@ -343,16 +408,6 @@ const COMPETICIONES = [
     ]
   },
   {
-    id: "liga",
-    nombre: "Liga · 2.ª fase",
-    formato: [
-      ["Fechas", "Del 12/12/2026 al 22/05/2027 (División de Honor y Preferente). 1.ª Regional hasta el 05/06/2027."],
-      ["Formato", "A doble vuelta, en la división que salga de la fase de clasificación."],
-      ["División", "División de Honor, como primeros del Grupo F (pendiente de confirmación oficial de la FFIB)."]
-    ],
-    partidos: []
-  },
-  {
     id: "copa",
     nombre: "Copa de la Liga",
     formato: [
@@ -514,23 +569,58 @@ const PROXIMOS = [
     nota: "Derbi de casa contra el Juvenil B del club."
   },
   {
-    competicion: "clasificacion",
-    rival: "C.E. Sagrat Cor F.S. B",
-    jornada: "Jornada 9",
-    fecha: "Sábado 21 de noviembre de 2026",
+    competicion: "liga",
+    rival: "C.D. Viva Sports",
+    jornada: "Jornada 1",
+    fecha: "Sábado 12 de diciembre de 2026",
     convocatoria: "",
-    hora: "",
+    hora: "17:30",
     campo: "Pab. San Pedro Claver · Casa",
     mapa: "https://www.google.com/maps/search/?api=1&query=Pabellon+San+Pedro+Claver+Colegio+Montesion+Palma",
-    clasificacion: { puesto:4, pj:5, pts:3, gf:13, gc:57 },
+    /* En la fase de clasificación. etiqueta = texto bajo el puesto */
+    clasificacion: { puesto:2, etiqueta:"del Grupo D", pj:8, pts:19, gf:76, gc:19 },
+    balance: "6 victorias, 1 empate y 1 derrota",
+    /* Su último partido, del acta de la FFIB */
+    ultimo: {
+      texto: "Viva Sports 4 – 4 Alcúdia A",
+      detalle: "J10 · 29 nov · en casa, contra el primero del grupo",
+      goles: [ {n:"Andreu Béjar", d:17, g:2, min:"6' y 60'"}, {n:"Jordi Luque", d:21, g:2, min:"27' y 55'"} ]
+    },
     ultimos: [
-      "J6 · Sant Joan 11 – 1 Sagrat Cor B (fuera)",
-      "J5 · Manacor C 4 – 8 Sagrat Cor B (fuera)",
-      "J4 · Sagrat Cor B 0 – 30 Montesión (casa)",
-      "J2 · Joves d'Inca A 6 – 3 Sagrat Cor B (fuera)"
+      "J10 · Viva Sports 4 – 4 Alcúdia A",
+      "J9 · Son Ferrer 1 – 4 Viva Sports",
+      "J8 · Viva Sports 22 – 0 Joves d'Inca B",
+      "J7 · Manacor B 2 – 12 Viva Sports",
+      "J3 · Joves d'Inca B 1 – 13 Viva Sports (6 nov)",
+      "J4 · Viva Sports 5 – 3 Son Ferrer (29 oct)",
+      "J5 · Alcúdia A 5 – 3 Viva Sports",
+      "J2 · Viva Sports 13 – 3 Manacor B"
     ],
-    goleadores: [],
-    nota: "Último del grupo con tres puntos: una sola victoria, 4-8 en Manacor, y 13 goles a favor por 57 en contra. Hoy juega en casa contra el Joves d'Inca A. En la ida les ganamos 0-30 en Secar de la Real. Antes, el fin de semana del 14 es libre: el partido de esa jornada ya lo jugamos en Inca."
+    /* Goles por tramos de 15 minutos (partidos de 2 x 30), de las actas de sus 8 partidos de la fase */
+    tramos: {
+      etiquetas: ["0-15'", "15-30'", "30-45'", "45-60'"],
+      favor:  [15, 18, 21, 22],
+      contra: [6, 4, 3, 6],
+      nota: "Cuenta de las actas de la FFIB de sus ocho partidos de la fase. El minuto 15 entra en el primer tramo, el 30 en el segundo y el 45 en el tercero. Incluye un gol en propia puerta a su favor."
+    },
+    goleadores: [
+      {n:"Santiago Verger",   d:9,  g:13},
+      {n:"Gerard Monserrat",  d:7,  g:11},
+      {n:"Carlos Galera",     d:10, g:8},
+      {n:"Andreu Béjar",      d:17, g:8},
+      {n:"Jordi Luque",       d:21, g:7},
+      {n:"Samuel Peralta",    d:22, g:5},
+      {n:"Andreu Peris",      d:19, g:5},
+      {n:"Martí Cózar",       d:11, g:4},
+      {n:"Damià Estelrich",   d:18, g:3},
+      {n:"Marc Bensted",      d:15, g:3},
+      {n:"Pau Villalonga",    d:8,  g:3},
+      {n:"Andriy Petrushchak",d:24, g:2},
+      {n:"Martí Cladera",     d:5,  g:1},
+      {n:"Álvaro Arellano",   d:99, g:1},
+      {n:"Marc Steinegger",   d:20, g:1}
+    ],
+    nota: "Segundo del Grupo D por detrás del Alcúdia A y uno de los cuatro mejores segundos de la fase. Tienen el gol muy repartido: quince jugadores distintos han marcado, con Verger y Monserrat como referencias. Solo se les escapó el Alcúdia A: 5-3 fuera y 4-4 en casa. El cadete del Viva Sports acabó tercero en División de Honor la temporada pasada. Visten de naranja y azul marino."
   }
 ];
 
@@ -627,10 +717,10 @@ const PANORAMA = {
       "Racing Club Andratx A (1.º A)", "Colegio Montesión A (1.º B)", "Manacor Fisiomedia FS A (1.º C)",
       "S.E. Alcúdia Futsal A (1.º D)", "Bar Gost-Sagrat Cor B (1.º E)", "<b>Entreculturas Montesión A (1.º F)</b>",
       "S.E. Alcúdia Futsal B (2.º C, 21 pts)", "C.D. Son Oliva F.S. A (2.º A, 21 pts)",
-      "C.D. Viva Sports (2.º D, 19 pts)", "<b>Entreculturas Montesión B (2.º E, 18 pts)</b>"]},
+      "C.D. Viva Sports (2.º D, 19 pts)", "Bar Gost-Sagrat Cor A (3.º A)"]},
     {div:"Preferente", n:10, eq:[
-      "C.E. Sagrat Cor F.S. A (2.º B, 15 pts)", "C.F.S Joves d'Inca A (2.º F, 12 pts)",
-      "Bar Gost-Sagrat Cor A (3.º A)", "F.S. Atlètic Mercadal (3.º B)", "C.S.E. Juan de Ávila A (3.º C)",
+      "<b>Entreculturas Montesión B (2.º E, 18 pts)</b>",
+      "C.E. Sagrat Cor F.S. A (2.º B, 15 pts)", "C.F.S Joves d'Inca A (2.º F, 12 pts)", "F.S. Atlètic Mercadal (3.º B)", "C.S.E. Juan de Ávila A (3.º C)",
       "Son Ferrer Atlètic (3.º D)", "C.D. Son Oliva F.S. B (3.º E)", "Sant Joan C.E. (3.º F)",
       "Viva Sports Masunga (4.º B, 9 pts, +3)", "ACC Pedro Poveda (4.º E, 9 pts, -15)"]},
     {div:"1.ª Regional", n:10, eq:[
@@ -639,11 +729,11 @@ const PANORAMA = {
       "Colegio Montesión B (5.º A)", "S.E. Alcúdia Futsal C (5.º B)", "C.E. Ciutat d'Inca Futsal (5.º C)",
       "C.F.S Joves d'Inca B (5.º D)", "Inter Campos F.S. (5.º E)", "Manacor Fisiomedia FS C (5.º F)"]}
   ],
-  repartoNota: "A priori, según el reglamento: los seis primeros y los cuatro mejores segundos, a División de Honor; los otros dos segundos, los seis terceros y los dos mejores cuartos, a Preferente; el resto, a 1.ª Regional. Falta que la FFIB lo publique oficialmente.",
+  repartoNota: "Reparto oficial publicado por la FFIB con los grupos de la liga. Respecto al reglamento de la fase hay un cambio: el Bar Gost-Sagrat Cor A (3.º del Grupo A) juega en División de Honor y el Montesión B, en Preferente.",
   texto: [
     "Fase cerrada: <b>ocho de ocho, 140 goles a favor y 3 en contra</b>, los mejores números de los treinta equipos. Con pleno también terminan el <b>Colegio Montesión A</b> y el <b>Bar Gost-Sagrat Cor B</b>; el <b>Alcúdia A</b> se dejó un empate por el camino y acaba con 22.",
-    "Entre los segundos no ha habido sorpresas. El <b>Alcúdia B</b> y el <b>Son Oliva A</b> empatan a 21 puntos con los primeros de sus grupos y quedan por detrás por los criterios de desempate de la FFIB, aunque tienen mejor diferencia de goles. El <b>Viva Sports</b> (19) y el <b>Montesión B</b> (18) completan los cuatro mejores. Se quedan fuera el Sagrat Cor A (15) y el Joves d'Inca A (12), que quedó segundo de nuestro grupo por delante del Sant Joan gracias al golaveraje particular.",
-    "Para el club, un buen cierre: <b>tres equipos de Montesión en División de Honor</b> (nosotros, el Colegio Montesión A y el Montesión B). El Colegio Montesión B jugará en 1.ª Regional.",
+    "Entre los segundos no ha habido sorpresas. El <b>Alcúdia B</b> y el <b>Son Oliva A</b> empatan a 21 puntos con los primeros de sus grupos y quedan por detrás por los criterios de desempate de la FFIB, aunque tienen mejor diferencia de goles. El <b>Viva Sports</b> (19) y el <b>Montesión B</b> (18) completan los cuatro mejores, aunque al final la FFIB ha mandado al Montesión B a Preferente. Se quedan fuera el Sagrat Cor A (15) y el Joves d'Inca A (12), que quedó segundo de nuestro grupo por delante del Sant Joan gracias al golaveraje particular.",
+    "Para el club, <b>dos equipos de Montesión en División de Honor</b>: nosotros y el Colegio Montesión A. El Montesión B jugará en Preferente y el Colegio Montesión B, en 1.ª Regional.",
     "Arriba en el top 20 manda <b>Alonso con 32 goles</b>, por delante de Fausto García (29) y Daniel García (23), los dos del Alcúdia A, que vuelve a ser el rival a vigilar en la segunda fase. Metemos a siete jugadores en el top 20."
   ]
 };
