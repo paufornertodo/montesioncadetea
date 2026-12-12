@@ -31,23 +31,23 @@ const COMPETICIONES = [
     /* Clasificación oficial FFIB. nos:true marca al Montesión. Orden de la FFIB mientras no haya puntos. */
     tabla: [
       {eq:"Entreculturas Montesión A", nos:true, j:1, g:1, e:0, p:0, gf:6, gc:2, pts:3},
-      {eq:"Manacor Fisiomedia FS A",   j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
+      {eq:"Manacor Fisiomedia FS A",   j:1, g:1, e:0, p:0, gf:4, gc:2, pts:3},
+      {eq:"S.E. Alcúdia Futsal B",     j:1, g:1, e:0, p:0, gf:3, gc:2, pts:3},
+      {eq:"C.D. Viva Sports",          j:2, g:1, e:0, p:1, gf:4, gc:7, pts:3},
+      {eq:"C.D. Son Oliva F.S. A",     j:1, g:0, e:1, p:0, gf:3, gc:3, pts:1},
+      {eq:"S.E. Alcúdia Futsal A",     j:1, g:0, e:1, p:0, gf:3, gc:3, pts:1},
       {eq:"Bar Gost-Sagrat Cor A",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
-      {eq:"Bar Gost-Sagrat Cor B",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
-      {eq:"C.D. Son Oliva F.S. A",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
-      {eq:"Colegio Montesión A",       j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
       {eq:"Racing Club Andratx A",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
-      {eq:"S.E. Alcúdia Futsal A",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
-      {eq:"S.E. Alcúdia Futsal B",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
-      {eq:"C.D. Viva Sports",          j:1, g:0, e:0, p:1, gf:2, gc:6, pts:0}
+      {eq:"Colegio Montesión A",       j:2, g:0, e:0, p:2, gf:3, gc:5, pts:0},
+      {eq:"Bar Gost-Sagrat Cor B",     j:1, g:0, e:0, p:1, gf:2, gc:4, pts:0}
     ],
-    tablaNota: "Provisional: solo con nuestro 6-2 al Viva Sports. Faltan el resto de resultados de la jornada 1.",
+    tablaNota: "Clasificación oficial de la FFIB. Falta el Racing Andratx A – Bar Gost-Sagrat Cor A, que se juega el domingo 13. El Viva Sports y el Colegio Montesión A llevan dos partidos: adelantaron su duelo de la jornada 2 al 5 de diciembre (2-1).",
     /* Calendario oficial FFIB. otros = resto de partidos de la jornada (gl/gv = goles; null si no se ha jugado). */
     calendario: [
       {j:1, fecha:"12 dic", rival:"Viva Sports", casa:true, hora:"17:30", campo:"Pab. San Pedro Claver",
-       otros:[{l:"Alcúdia A", v:"Son Oliva A", gl:null, gv:null}, {l:"Bar Gost-Sagrat Cor B", v:"Manacor A", gl:null, gv:null}, {l:"Racing Andratx A", v:"Bar Gost-Sagrat Cor A", gl:null, gv:null}, {l:"Colegio Montesión A", v:"Alcúdia B", gl:null, gv:null}]},
-      {j:2, fecha:"19 dic", rival:"Son Oliva A", casa:false,
-       otros:[{l:"Manacor A", v:"Alcúdia A", gl:null, gv:null}, {l:"Bar Gost-Sagrat Cor A", v:"Bar Gost-Sagrat Cor B", gl:null, gv:null}, {l:"Alcúdia B", v:"Racing Andratx A", gl:null, gv:null}, {l:"Viva Sports", v:"Colegio Montesión A", gl:null, gv:null}]},
+       otros:[{l:"Manacor A", v:"Bar Gost-Sagrat Cor B", gl:4, gv:2}, {l:"Alcúdia A", v:"Son Oliva A", gl:3, gv:3}, {l:"Colegio Montesión A", v:"Alcúdia B", gl:2, gv:3}, {l:"Racing Andratx A", v:"Bar Gost-Sagrat Cor A", gl:null, gv:null}]},
+      {j:2, fecha:"20 dic", rival:"Son Oliva A", casa:false, hora:"12:40", campo:"Pab. Son Ferragut",
+       otros:[{l:"Viva Sports", v:"Colegio Montesión A", gl:2, gv:1}, {l:"Bar Gost-Sagrat Cor A", v:"Bar Gost-Sagrat Cor B", gl:null, gv:null}, {l:"Alcúdia B", v:"Racing Andratx A", gl:null, gv:null}, {l:"Manacor A", v:"Alcúdia A", gl:null, gv:null}]},
       {j:3, fecha:"9 ene", rival:"Colegio Montesión A", casa:true,
        otros:[{l:"Son Oliva A", v:"Manacor A", gl:null, gv:null}, {l:"Alcúdia A", v:"Bar Gost-Sagrat Cor A", gl:null, gv:null}, {l:"Bar Gost-Sagrat Cor B", v:"Alcúdia B", gl:null, gv:null}, {l:"Racing Andratx A", v:"Viva Sports", gl:null, gv:null}]},
       {j:4, fecha:"23 ene", rival:"Manacor A", casa:false,
@@ -583,17 +583,18 @@ const PROXIMOS = [
     competicion: "liga",
     rival: "C.D. Son Oliva F.S. A",
     jornada: "Jornada 2",
-    fecha: "Sábado 19 de diciembre de 2026",
+    fecha: "Domingo 20 de diciembre de 2026",
     convocatoria: "",
-    hora: "",
-    campo: "Fuera",
+    hora: "12:40",
+    campo: "Pab. Son Ferragut · Fuera",
+    mapa: "https://www.google.com/maps/search/?api=1&query=Pabellon+Son+Ferragut+Palma",
     clasificacion: { puesto:2, etiqueta:"del Grupo A", pj:8, pts:21, gf:64, gc:11 },
     ultimos: [],
     goleadores: [
       {n:"Ion Jerónimo", d:99, g:11},
       {n:"Aarón Pérez", g:11}
     ],
-    nota: "Segundo del Grupo A con los mismos puntos que el Racing Andratx A, primero por desempate. Encajaron solo 11 goles en ocho partidos. Hora y pista, pendientes de confirmar."
+    nota: "Segundo del Grupo A con los mismos puntos que el Racing Andratx A, primero por desempate. Encajaron solo 11 goles en ocho partidos de la fase. Han empezado la liga con un 3-3 en la pista del Alcúdia A."
   },
   {
     competicion: "amistosos",
