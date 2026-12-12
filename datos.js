@@ -668,7 +668,7 @@ const PROXIMOS = [
 /* Fotos de portada: en cada visita se elige una al azar.
    pos = qué parte de la foto se ve cuando se recorta (horizontal vertical). */
 const PORTADA = [
-  {src:"foto-equipo-porteria.jpg", pos:"50% 45%", alt:"El Cadete A con el cuerpo técnico, delante de la portería"},
+  {src:"foto-equipo-porteria.jpg", pos:"50% 45%", alt:"El Cadete A y el cuerpo técnico tras el 6-2 al Viva Sports"},
   {src:"foto-huddle.jpg",    pos:"52% 32%", alt:"Charla del entrenador antes de saltar a la pista"},
   {src:"foto-aficion.jpg",     pos:"50% 38%", alt:"La afición del Montesión en la grada"},
   {src:"foto-equipo-portico.jpg",   pos:"50% 42%", alt:"Foto de equipo con el cuerpo técnico"},
@@ -679,7 +679,7 @@ const PORTADA = [
 ];
 
 const FOTOS = [
-  {src:"foto-equipo-porteria.jpg", pie:"El Cadete A con el cuerpo técnico"},
+  {src:"foto-equipo-porteria.jpg", pie:"Estreno en División de Honor: 6-2 al Viva Sports"},
   {src:"foto-equipo-pista.jpg", pie:"El Cadete A al completo, temporada 26/27"},
   {src:"foto-aficion.jpg",   pie:"La afición del Montesión en la grada"},
   {src:"foto-equipo-azul.jpg", pie:"El Cadete A antes del partido"},
