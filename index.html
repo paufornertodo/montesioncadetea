@@ -879,25 +879,40 @@ function partidoHTML(m, num, comp, abierto){
 function pintarTop(){
   const t = (typeof TOP_GOLEADORES !== "undefined") ? TOP_GOLEADORES : null;
   const cont = document.getElementById("top-liga");
-  if(!t || !(t.lista||[]).length){ if(cont) cont.remove(); return; }
-  const filas = t.lista.slice(0, t.cuantos || 20).map((x,i)=>`<tr class="${x.nos?"nos":""}">
-      <td class="cl-pos">${i+1}</td>
-      <td class="cl-eq">${x.n}${x.d!=null?` <span class="dorsal">(${x.d})</span>`:""}</td>
-      <td class="top-eq">${x.eq}${x.gr?`<small>${x.gr}</small>`:""}</td>
-      <td class="cl-pts">${x.g}</td>
-    </tr>`).join("");
-  cont.innerHTML = `
-    <div class="titulo"><h2>${t.titulo}</h2></div>
-    ${t.ambito?`<p class="intro">${t.ambito}</p>`:""}
-    <div class="clasif">
-      <div class="clasif-scroll">
-        <table>
-          <thead><tr><th></th><th>Jugador</th><th class="top-eq">Equipo</th><th>Goles</th></tr></thead>
-          <tbody>${filas}</tbody>
-        </table>
-      </div>
-      ${t.nota?`<p class="clasif-nota">${t.nota}</p>`:""}
-    </div>`;
+  /* Admite el formato antiguo (una sola lista) y el nuevo (listas por competición) */
+  const listas = t ? (t.listas || [{...t}]).filter(l => (l.lista||[]).length) : [];
+  if(!listas.length){ if(cont) cont.remove(); return; }
+  const nomComp = id => (COMPETICIONES.find(c=>c.id===id)||{}).nombre || id || "Competición";
+  const inicial = listas.find(l => l.id === t.porDefecto) || listas[0];
+  const selector = listas.length > 1 ? `
+    <div class="filtro">
+      <label for="f-top">Competición</label>
+      <select id="f-top">${listas.map(l=>`<option value="${l.id}"${l===inicial?" selected":""}>${nomComp(l.id)}</option>`).join("")}</select>
+    </div>` : "";
+  cont.innerHTML = `<div class="titulo"><h2>${t.titulo}</h2></div>${selector}<div id="top-cuerpo"></div>`;
+  const pinta = l => {
+    const conGrupo = l.lista.some(x => x.gr);
+    const filas = l.lista.slice(0, l.cuantos || 20).map((x,i)=>`<tr class="${x.nos?"nos":""}">
+        <td class="cl-pos">${i+1}</td>
+        <td class="cl-eq">${x.n}${x.d!=null?` <span class="dorsal">(${x.d})</span>`:""}</td>
+        <td class="top-eq">${x.eq}${conGrupo && x.gr?`<small>${x.gr}</small>`:""}</td>
+        <td class="cl-pts">${x.g}</td>
+      </tr>`).join("");
+    document.getElementById("top-cuerpo").innerHTML = `
+      ${l.ambito?`<p class="intro">${l.ambito}</p>`:""}
+      <div class="clasif">
+        <div class="clasif-scroll">
+          <table>
+            <thead><tr><th></th><th>Jugador</th><th class="top-eq">Equipo</th><th>Goles</th></tr></thead>
+            <tbody>${filas}</tbody>
+          </table>
+        </div>
+        ${l.nota?`<p class="clasif-nota">${l.nota}</p>`:""}
+      </div>`;
+  };
+  pinta(inicial);
+  const s = document.getElementById("f-top");
+  if(s) s.addEventListener("change", e => pinta(listas.find(l => l.id === e.target.value)));
 }
 
 function pintarGaleria(){

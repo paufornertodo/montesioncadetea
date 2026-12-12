@@ -693,6 +693,38 @@ const FOTOS = [
    ========================================================== */
 const TOP_GOLEADORES = {
   titulo: "Top 20 goleadores",
+  /* Una lista por competición. Sale primero la que pone porDefecto; id = id de COMPETICIONES. */
+  porDefecto: "liga",
+  listas: [
+  {
+  id: "liga",
+  ambito: "Liga · División de Honor, tras la jornada 1. Incluye el Viva Sports – Colegio Montesión A de la jornada 2, adelantado al 5 de diciembre.",
+  cuantos: 20,
+  nota: "Datos oficiales de la FFIB. Falta el Racing Andratx A – Bar Gost-Sagrat Cor A, que se juega el domingo 13.",
+  lista: [
+    {n:"José María Bauzá de Mirabó", eq:"Entreculturas Montesión A", g:4, nos:true},
+    {n:"Josep Andreu Millán",        eq:"C.D. Son Oliva F.S. A",     g:3},
+    {n:"Santiago Verger",            eq:"C.D. Viva Sports",          g:3},
+    {n:"Sebastián Calvo",            eq:"Entreculturas Montesión A", g:2, d:8, nos:true},
+    {n:"Marc Pascual",               eq:"Manacor Fisiomedia FS A",   g:2},
+    {n:"Aitor Tejero",               eq:"S.E. Alcúdia Futsal A",     g:1},
+    {n:"Elian Simoes",               eq:"S.E. Alcúdia Futsal B",     g:1},
+    {n:"London Webb",                eq:"Bar Gost-Sagrat Cor B",     g:1},
+    {n:"Joan Pere Martín",           eq:"S.E. Alcúdia Futsal B",     g:1},
+    {n:"Marcos Wildemauwe",          eq:"Manacor Fisiomedia FS A",   g:1},
+    {n:"Álvaro Cuello",              eq:"Bar Gost-Sagrat Cor B",     g:1},
+    {n:"Adrián Cabra",               eq:"S.E. Alcúdia Futsal A",     g:1},
+    {n:"Bartomeu Amengual",          eq:"S.E. Alcúdia Futsal B",     g:1},
+    {n:"Daniel García",              eq:"S.E. Alcúdia Futsal A",     g:1},
+    {n:"Javier Francia",             eq:"Manacor Fisiomedia FS A",   g:1},
+    {n:"Antonio Gutiérrez",          eq:"Colegio Montesión A",       g:1},
+    {n:"Marcos Oleaga",              eq:"Colegio Montesión A",       g:1},
+    {n:"Andreu Béjar",               eq:"C.D. Viva Sports",          g:1},
+    {n:"Jaume Pol",                  eq:"Colegio Montesión A",       g:1}
+  ]
+  },
+  {
+  id: "clasificacion",
   ambito: "Fase de clasificación cadete futsal, todos los grupos. Final.",
   cuantos: 27,
   nota: "Datos finales de la FFIB. Hay ocho jugadores empatados a 11 goles en el puesto 20 y salen todos. A Javier Francia se le suman los goles con el Manacor A (15, Grupo C) y el Manacor B (8, Grupo D).",
@@ -725,6 +757,8 @@ const TOP_GOLEADORES = {
     {n:"Gerard Monserrat",        eq:"C.D. Viva Sports",          gr:"Grupo D", g:11},
     {n:"Álvaro Cuello",           eq:"Bar Gost-Sagrat Cor B",     gr:"Grupo E", g:11},
     {n:"Raúl Pérez",              eq:"Bar Gost-Sagrat Cor B",     gr:"Grupo E", g:11}
+  ]
+  }
   ]
 };
 
