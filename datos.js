@@ -99,7 +99,7 @@ const COMPETICIONES = [
         descanso: "4-0",
         nota: "Estreno en División de Honor con victoria ante el Viva Sports, segundo del Grupo D. José María firmó cuatro goles y una asistencia, y Sebas, dos goles y otra asistencia. Nico alternó portería y pista: dio la asistencia del 5-2 y bajo palos no encajó ninguno; los dos goles del rival los encajó Guillermo. Lluc se retiró lesionado en la primera parte.",
         goles: [
-          {m:"1-0", n:"Jose"},
+          {m:"1-0", n:"Jose",  a:"Lluc"},
           {m:"2-0", n:"Jose",  a:"Luis"},
           {m:"3-0", n:"Sebas", a:"Jose"},
           {m:"4-0", n:"Jose"},
