@@ -30,18 +30,18 @@ const COMPETICIONES = [
     grupo: "División de Honor",
     /* Clasificación oficial FFIB. nos:true marca al Montesión. Orden de la FFIB mientras no haya puntos. */
     tabla: [
+      {eq:"Entreculturas Montesión A", nos:true, j:1, g:1, e:0, p:0, gf:6, gc:2, pts:3},
       {eq:"Manacor Fisiomedia FS A",   j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
       {eq:"Bar Gost-Sagrat Cor A",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
       {eq:"Bar Gost-Sagrat Cor B",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
       {eq:"C.D. Son Oliva F.S. A",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
-      {eq:"C.D. Viva Sports",          j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
       {eq:"Colegio Montesión A",       j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
-      {eq:"Entreculturas Montesión A", nos:true, j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
       {eq:"Racing Club Andratx A",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
       {eq:"S.E. Alcúdia Futsal A",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
-      {eq:"S.E. Alcúdia Futsal B",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0}
+      {eq:"S.E. Alcúdia Futsal B",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
+      {eq:"C.D. Viva Sports",          j:1, g:0, e:0, p:1, gf:2, gc:6, pts:0}
     ],
-    tablaNota: "Diez equipos y todos a cero: la liga arranca el sábado 12 de diciembre.",
+    tablaNota: "Provisional: solo con nuestro 6-2 al Viva Sports. Faltan el resto de resultados de la jornada 1.",
     /* Calendario oficial FFIB. otros = resto de partidos de la jornada (gl/gv = goles; null si no se ha jugado). */
     calendario: [
       {j:1, fecha:"12 dic", rival:"Viva Sports", casa:true, hora:"17:30", campo:"Pab. San Pedro Claver",
@@ -87,7 +87,31 @@ const COMPETICIONES = [
       ["División", "División de Honor, como primeros del Grupo F. Confirmado por la FFIB."],
       ["Qué hay en juego", "Los cuatro primeros al acabar la primera vuelta juegan la Copa de la Liga (6 y 7 de marzo). La División de Honor da acceso a la Copa FFIB y al Campeonato de España de clubes."]
     ],
-    partidos: []
+    partidos: [
+      {
+        jornada: 1,
+        fecha: "12 dic 2026",
+        rival: "C.D. Viva Sports",
+        casa: true,
+        estado: "final",
+        campo: "Pab. San Pedro Claver",
+        gf: 6, gc: 2,
+        descanso: "4-0",
+        nota: "Estreno en División de Honor con victoria ante el Viva Sports, segundo del Grupo D. José María firmó cuatro goles y una asistencia, y Sebas, dos goles y otra asistencia. Nico alternó portería y pista: dio la asistencia del 5-2 y bajo palos no encajó ninguno; los dos goles del rival los encajó Guillermo. Lluc se retiró lesionado en la primera parte.",
+        goles: [
+          {m:"1-0", n:"Jose"},
+          {m:"2-0", n:"Jose",  a:"Luis"},
+          {m:"3-0", n:"Sebas", a:"Jose"},
+          {m:"4-0", n:"Jose"},
+          {tipo:"rival", m:"4-1", encaja:"Guille"},
+          {tipo:"rival", m:"4-2", encaja:"Guille"},
+          {m:"5-2", n:"Sebas", a:"Nico"},
+          {m:"6-2", n:"Jose"}
+        ],
+        goleadores: [],
+        porteros: [ {n:"Nico", ge:0}, {n:"Guille", ge:2} ]
+      }
+    ]
   },
   {
     id: "clasificacion",
@@ -555,6 +579,22 @@ const SUMARIO = {
 /* Próximos partidos. Uno por competición o varios; se pintan en su bloque.
    Deja vacío lo que no sepas todavía. */
 const PROXIMOS = [
+  {
+    competicion: "liga",
+    rival: "C.D. Son Oliva F.S. A",
+    jornada: "Jornada 2",
+    fecha: "Sábado 19 de diciembre de 2026",
+    convocatoria: "",
+    hora: "",
+    campo: "Fuera",
+    clasificacion: { puesto:2, etiqueta:"del Grupo A", pj:8, pts:21, gf:64, gc:11 },
+    ultimos: [],
+    goleadores: [
+      {n:"Ion Jerónimo", d:99, g:11},
+      {n:"Aarón Pérez", g:11}
+    ],
+    nota: "Segundo del Grupo A con los mismos puntos que el Racing Andratx A, primero por desempate. Encajaron solo 11 goles en ocho partidos. Hora y pista, pendientes de confirmar."
+  },
   {
     competicion: "amistosos",
     rival: "Montesión Juvenil B",
