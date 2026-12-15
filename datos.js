@@ -31,21 +31,21 @@ const COMPETICIONES = [
     /* Clasificación oficial FFIB. nos:true marca al Montesión. Orden de la FFIB mientras no haya puntos. */
     tabla: [
       {eq:"Entreculturas Montesión A", nos:true, j:1, g:1, e:0, p:0, gf:6, gc:2, pts:3},
+      {eq:"Racing Club Andratx A",     j:1, g:1, e:0, p:0, gf:5, gc:2, pts:3},
       {eq:"Manacor Fisiomedia FS A",   j:1, g:1, e:0, p:0, gf:4, gc:2, pts:3},
       {eq:"S.E. Alcúdia Futsal B",     j:1, g:1, e:0, p:0, gf:3, gc:2, pts:3},
       {eq:"C.D. Viva Sports",          j:2, g:1, e:0, p:1, gf:4, gc:7, pts:3},
       {eq:"C.D. Son Oliva F.S. A",     j:1, g:0, e:1, p:0, gf:3, gc:3, pts:1},
       {eq:"S.E. Alcúdia Futsal A",     j:1, g:0, e:1, p:0, gf:3, gc:3, pts:1},
-      {eq:"Bar Gost-Sagrat Cor A",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
-      {eq:"Racing Club Andratx A",     j:0, g:0, e:0, p:0, gf:0, gc:0, pts:0},
       {eq:"Colegio Montesión A",       j:2, g:0, e:0, p:2, gf:3, gc:5, pts:0},
-      {eq:"Bar Gost-Sagrat Cor B",     j:1, g:0, e:0, p:1, gf:2, gc:4, pts:0}
+      {eq:"Bar Gost-Sagrat Cor B",     j:1, g:0, e:0, p:1, gf:2, gc:4, pts:0},
+      {eq:"Bar Gost-Sagrat Cor A",     j:1, g:0, e:0, p:1, gf:2, gc:5, pts:0}
     ],
-    tablaNota: "Clasificación oficial de la FFIB. Falta el Racing Andratx A – Bar Gost-Sagrat Cor A, que se juega el domingo 13. El Viva Sports y el Colegio Montesión A llevan dos partidos: adelantaron su duelo de la jornada 2 al 5 de diciembre (2-1).",
+    tablaNota: "Clasificación oficial de la FFIB tras la jornada 1. El Viva Sports y el Colegio Montesión A llevan dos partidos: adelantaron su duelo de la jornada 2 al 5 de diciembre (2-1).",
     /* Calendario oficial FFIB. otros = resto de partidos de la jornada (gl/gv = goles; null si no se ha jugado). */
     calendario: [
       {j:1, fecha:"12 dic", rival:"Viva Sports", casa:true, hora:"17:30", campo:"Pab. San Pedro Claver",
-       otros:[{l:"Manacor A", v:"Bar Gost-Sagrat Cor B", gl:4, gv:2}, {l:"Alcúdia A", v:"Son Oliva A", gl:3, gv:3}, {l:"Colegio Montesión A", v:"Alcúdia B", gl:2, gv:3}, {l:"Racing Andratx A", v:"Bar Gost-Sagrat Cor A", gl:null, gv:null}]},
+       otros:[{l:"Manacor A", v:"Bar Gost-Sagrat Cor B", gl:4, gv:2}, {l:"Alcúdia A", v:"Son Oliva A", gl:3, gv:3}, {l:"Colegio Montesión A", v:"Alcúdia B", gl:2, gv:3}, {l:"Racing Andratx A", v:"Bar Gost-Sagrat Cor A", gl:5, gv:2}]},
       {j:2, fecha:"20 dic", rival:"Son Oliva A", casa:false, hora:"12:40", campo:"Pab. Son Ferragut",
        otros:[{l:"Viva Sports", v:"Colegio Montesión A", gl:2, gv:1}, {l:"Bar Gost-Sagrat Cor A", v:"Bar Gost-Sagrat Cor B", gl:null, gv:null}, {l:"Alcúdia B", v:"Racing Andratx A", gl:null, gv:null}, {l:"Manacor A", v:"Alcúdia A", gl:null, gv:null}]},
       {j:3, fecha:"9 ene", rival:"Colegio Montesión A", casa:true,
@@ -700,15 +700,20 @@ const TOP_GOLEADORES = {
   listas: [
   {
   id: "liga",
-  ambito: "Liga · División de Honor, tras la jornada 1. Incluye el Viva Sports – Colegio Montesión A de la jornada 2, adelantado al 5 de diciembre.",
+  ambito: "Liga · División de Honor, tras la jornada 1 completa. Incluye el Viva Sports – Colegio Montesión A de la jornada 2, adelantado al 5 de diciembre.",
   cuantos: 20,
-  nota: "Datos oficiales de la FFIB. Falta el Racing Andratx A – Bar Gost-Sagrat Cor A, que se juega el domingo 13.",
+  nota: "Datos oficiales de la FFIB.",
   lista: [
     {n:"José María Bauzá de Mirabó", eq:"Entreculturas Montesión A", g:4, nos:true},
     {n:"Josep Andreu Millán",        eq:"C.D. Son Oliva F.S. A",     g:3},
     {n:"Santiago Verger",            eq:"C.D. Viva Sports",          g:3},
     {n:"Sebastián Calvo",            eq:"Entreculturas Montesión A", g:2, d:8, nos:true},
     {n:"Marc Pascual",               eq:"Manacor Fisiomedia FS A",   g:2},
+    {n:"Gabriel Nieto",              eq:"Racing Club Andratx A",     g:2},
+    {n:"Ignacio Cabezas",            eq:"Racing Club Andratx A",     g:2},
+    {n:"Lucas González",             eq:"Racing Club Andratx A",     g:1},
+    {n:"Oliver Pérez",               eq:"Bar Gost-Sagrat Cor A",     g:1},
+    {n:"Miguel Ángel Ruesgas",       eq:"Bar Gost-Sagrat Cor A",     g:1},
     {n:"Aitor Tejero",               eq:"S.E. Alcúdia Futsal A",     g:1},
     {n:"Elian Simoes",               eq:"S.E. Alcúdia Futsal B",     g:1},
     {n:"London Webb",                eq:"Bar Gost-Sagrat Cor B",     g:1},
