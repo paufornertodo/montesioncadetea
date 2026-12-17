@@ -588,13 +588,46 @@ const PROXIMOS = [
     hora: "12:40",
     campo: "Pab. Son Ferragut · Fuera",
     mapa: "https://www.google.com/maps/search/?api=1&query=Pabellon+Son+Ferragut+Palma",
+    /* En la fase de clasificación. etiqueta = texto bajo el puesto */
     clasificacion: { puesto:2, etiqueta:"del Grupo A", pj:8, pts:21, gf:64, gc:11 },
-    ultimos: [],
-    goleadores: [
-      {n:"Ion Jerónimo", d:99, g:11},
-      {n:"Aarón Pérez", g:11}
+    balance: "Fase: 7 victorias y 1 derrota. Liga: 1 empate.",
+    /* Su último partido, del acta de la FFIB */
+    ultimo: {
+      texto: "Alcúdia A 3 – 3 Son Oliva A",
+      detalle: "Liga J1 · 12 dic · fuera",
+      goles: [ {n:"Josep Andreu Millán", d:2, g:3, min:"24', 39' y 47'"} ]
+    },
+    ultimos: [
+      "Liga J1 · Alcúdia A 3 – 3 Son Oliva A",
+      "J10 · Son Oliva A 5 – 3 Racing Andratx A",
+      "J9 · Calvià 1 – 11 Son Oliva A",
+      "J8 · Son Oliva A 17 – 0 Colegio Montesión B",
+      "J7 · Son Oliva A 3 – 1 Bar Gost-Sagrat Cor A",
+      "J5 · Racing Andratx A 3 – 0 Son Oliva A",
+      "J4 · Son Oliva A 12 – 2 Calvià",
+      "J3 · Colegio Montesión B 0 – 13 Son Oliva A",
+      "J2 · Bar Gost-Sagrat Cor A 1 – 3 Son Oliva A"
     ],
-    nota: "Segundo del Grupo A con los mismos puntos que el Racing Andratx A, primero por desempate. Encajaron solo 11 goles en ocho partidos de la fase. Han empezado la liga con un 3-3 en la pista del Alcúdia A."
+    /* Goles por tramos de 15 minutos (partidos de 2 x 30), de las actas de sus 9 partidos oficiales */
+    tramos: {
+      etiquetas: ["0-15'", "15-30'", "30-45'", "45-60'"],
+      favor:  [17, 14, 17, 19],
+      contra: [3, 5, 2, 4],
+      nota: "Cuenta de las actas de la FFIB de sus nueve partidos oficiales: los ocho de la fase y el primero de liga. El minuto 15 entra en el primer tramo, el 30 en el segundo y el 45 en el tercero. Incluye tres goles en propia puerta a su favor."
+    },
+    goleadores: [
+      {n:"Aarón Pérez",         d:10, g:11},
+      {n:"Ion Jerónimo",        d:99, g:11},
+      {n:"Josep Andreu Millán", d:2,  g:8},
+      {n:"Thiago Vargas",       d:8,  g:7},
+      {n:"Gabriel Pérez",       d:11, g:7},
+      {n:"Marc Muntaner",       d:6,  g:6},
+      {n:"Luiggi Moreno",       d:7,  g:5},
+      {n:"Óscar Aguilera",      d:94, g:4},
+      {n:"Luis Mohamed Diéguez",d:14, g:3},
+      {n:"Erick Navarro",       d:88, g:2}
+    ],
+    nota: "Segundo del Grupo A con 21 puntos, los mismos que el Racing Andratx A, que fue primero por desempate. Encajaron solo 11 goles en los ocho partidos de la fase y su única derrota fue el 3-0 en Andratx. Han empezado la liga con un 3-3 en la pista del Alcúdia A, con los tres goles de Josep Andreu Millán. Reparten mucho el gol: diez jugadores distintos han marcado, con Aarón Pérez e Ion Jerónimo a la cabeza."
   },
   {
     competicion: "amistosos",
